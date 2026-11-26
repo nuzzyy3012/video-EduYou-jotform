@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduYou - Manusia (Deria Manusia) Sains Tahun 1</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Animasi Terapung Tersuai (Floating Animation) */
+        @keyframes float-slow {
+            0% {
+                transform: translateY(0px) translateX(0px) rotate(0deg);
+                opacity: 0.15;
+            }
+            50% {
+                transform: translateY(-25px) translateX(15px) rotate(10deg);
+                opacity: 0.35;
+            }
+            100% {
+                transform: translateY(0px) translateX(0px) rotate(0deg);
+                opacity: 0.15;
+            }
+        }
+
+        @keyframes float-fast {
+            0% {
+                transform: translateY(0px) translateX(0px) rotate(0deg) scale(0.9);
+                opacity: 0.2;
+            }
+            50% {
+                transform: translateY(-40px) translateX(-25px) rotate(-15deg) scale(1.1);
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(0px) translateX(0px) rotate(0deg) scale(0.9);
+                opacity: 0.2;
+            }
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.04); opacity: 1; }
+        }
+
+        .animate-float-1 {
+            animation: float-slow 12s ease-in-out infinite;
+        }
+
+        .animate-float-2 {
+            animation: float-fast 8s ease-in-out infinite;
+        }
+
+        .animate-float-3 {
+            animation: float-slow 15s ease-in-out infinite 2s;
+        }
+
+        .pulse-btn {
+            animation: pulse-soft 3s infinite;
+        }
+
+        /* Custom Scrollbar ala Netflix */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141414;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E50914;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b20710;
+        }
+    </style>
+</head>
+<body class="bg-[#141414] text-white overflow-x-hidden relative min-h-screen selection:bg-[#E50914] selection:text-white">
+
+    <!-- ELEMEN ANIMASI TERAPUNG 5 DERIA MANUSIA (FLOATING ELEMENTS) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <!-- Deria Penglihatan (Mata) Terapung 1 -->
+        <div class="absolute top-[15%] left-[5%] text-[#E50914] text-5xl animate-float-1">
+            <i class="fa-solid fa-eye"></i>
+        </div>
+        <!-- Deria Pendengaran (Telinga) Terapung 2 -->
+        <div class="absolute top-[45%] right-[8%] text-[#34d399] text-6xl opacity-20 animate-float-2">
+            <i class="fa-solid fa-ear-listen"></i>
+        </div>
+        <!-- Deria Sentuhan (Tangan / Kulit) Terapung 3 -->
+        <div class="absolute bottom-[20%] left-[8%] text-[#E50914] text-7xl animate-float-3">
+            <i class="fa-solid fa-hand-sparkles"></i>
+        </div>
+        <!-- Deria Rasa & Bau Terapung 4 -->
+        <div class="absolute top-[78%] right-[12%] text-[#34d399] text-5xl opacity-25 animate-float-1">
+            <i class="fa-solid fa-utensils"></i>
+        </div>
+        <!-- Ikon Wajah / Deria Terapung 5 -->
+        <div class="absolute top-[25%] right-[22%] text-amber-400 text-4xl opacity-15 animate-float-3">
+            <i class="fa-solid fa-face-smile"></i>
+        </div>
+        <!-- Glow Orbs (Zarah Bercahaya) -->
+        <div class="absolute top-1/4 left-1/3 w-96 h-96 bg-red-800 rounded-full filter blur-[150px] opacity-10 animate-float-2"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-emerald-900 rounded-full filter blur-[180px] opacity-10 animate-float-3"></div>
+    </div>
+
+    <!-- HEADER / NAVIGATION BAR -->
+    <header class="fixed top-0 w-full z-40 transition-all duration-300 bg-gradient-to-b from-black/95 via-black/70 to-transparent px-4 md:px-12 py-4 flex items-center justify-between gap-4" id="navbar">
+        <div class="flex items-center space-x-6 lg:space-x-8">
+            <!-- Logo EduYou -->
+            <a href="#" class="text-2xl sm:text-3xl font-extrabold tracking-wider text-[#E50914] flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-graduation-cap"></i> EDU<span class="text-white">YOU</span>
+            </a>
+            <!-- Menu Utama Desktop -->
+            <nav class="hidden lg:flex space-x-6 text-sm text-gray-300 font-semibold">
+                <a href="#" class="hover:text-white transition">Laman Utama</a>
+                <a href="#kategori-semua" class="hover:text-white transition">Semua Siri (7)</a>
+                <a href="#kategori-organ" class="hover:text-white transition">Mengenal 5 Deria</a>
+                <a href="#kategori-aplikasi" class="hover:text-white transition">Lagu & Pengelasan</a>
+                <button type="button" onclick="bukaModalKuizUtama()" class="text-[#E50914] hover:text-red-400 transition flex items-center gap-1.5 font-bold">
+                    <i class="fa-solid fa-trophy"></i> Cabaran Kuiz
+                </button>
+            </nav>
+        </div>
+
+        <!-- Profil Cikgu, Carian & Butang Kuiz Mudah Alih -->
+        <div class="flex items-center space-x-3 sm:space-x-5">
+            <!-- Input Carian Langsung -->
+            <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                    <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs sm:text-sm"></i>
+                </span>
+                <input type="text" id="searchInput" oninput="cariVideo()" placeholder="Cari deria..." class="bg-[#141414]/90 border border-gray-700 rounded-full py-1.5 pl-9 pr-3 sm:pl-10 sm:pr-4 text-xs sm:text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#E50914] w-32 sm:w-48 lg:w-64 transition-all">
+            </div>
+
+            <!-- Butang Kuiz Pantas untuk Skrin Kecil -->
+            <button type="button" onclick="bukaModalKuizUtama()" title="Cabaran Kuiz Gergasi" class="lg:hidden p-2 rounded-full bg-[#E50914]/20 border border-[#E50914]/50 text-[#E50914] hover:bg-[#E50914] hover:text-white transition">
+                <i class="fa-solid fa-trophy text-sm"></i>
+            </button>
+
+            <!-- Profil Cikgu Sains Tahun 1 -->
+            <button type="button" onclick="bukaProfilCikgu()" class="flex items-center space-x-2 cursor-pointer group focus:outline-none p-1 rounded-lg hover:bg-white/5 transition">
+                <div class="w-8 h-8 rounded-md bg-[#E50914] flex items-center justify-center font-bold text-white text-sm shadow-md group-hover:scale-105 transition">
+                    G1
+                </div>
+                <span class="hidden sm:inline text-sm font-medium text-gray-200 group-hover:text-white transition">Cikgu Sains</span>
+                <i class="fa-solid fa-caret-down text-xs text-gray-400 group-hover:text-white transition"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (Sama seperti paparan utama Netflix) -->
+    <section class="relative min-h-[82vh] md:h-[85vh] w-full flex items-center px-4 md:px-12 pt-24 pb-20 z-10 overflow-hidden bg-cover bg-center" style="background-image: linear-gradient(to top, #141414 5%, rgba(20,20,20,0.45) 50%, rgba(0,0,0,0.85) 100%), linear-gradient(to right, rgba(0,0,0,0.92) 32%, rgba(0,0,0,0.25) 100%), url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&q=80&w=1920');">
+        <div class="max-w-3xl space-y-5 md:space-y-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#E50914] text-xs font-bold uppercase rounded-full tracking-wider shadow-lg shadow-red-900/40">
+                <i class="fa-solid fa-fire-flame-curved"></i> TOPIK SERONOK TAHUN 1
+            </span>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-100 to-red-400 leading-tight uppercase drop-shadow">
+                SAINS TAHUN 1 : TOPIK 4 MANUSIA (DERIA MANUSIA)
+            </h1>
+            <p class="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl">
+                Jom kenali kehebatan tubuh kita! Terokai 5 organ deria manusia iaitu mata, telinga, hidung, lidah dan kulit serta ketahui bagaimana setiap deria membantu kita melihat warna, mendengar bunyi, menghidu bau, merasa makanan dan menyentuh objek di sekeliling.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
+                <button type="button" onclick="mainkanVideoPilihan()" class="pulse-btn px-6 py-3 bg-white text-black font-bold rounded-lg hover:bg-gray-200 transition flex items-center gap-2.5 text-sm md:text-base shadow-lg cursor-pointer">
+                    <i class="fa-solid fa-play"></i> Main Sekarang
+                </button>
+                <button type="button" onclick="bukaModalInfo()" class="px-6 py-3 bg-gray-600/50 backdrop-blur-sm text-white font-bold rounded-lg hover:bg-gray-600/70 transition flex items-center gap-2.5 border border-gray-500/80 text-sm md:text-base cursor-pointer">
+                    <i class="fa-solid fa-circle-info"></i> Info Lanjut
+                </button>
+                <button type="button" onclick="bukaModalKuizUtama()" class="px-5 py-3 bg-[#E50914]/90 text-white font-bold rounded-lg hover:bg-[#E50914] transition flex items-center gap-2 text-sm md:text-base shadow-lg cursor-pointer">
+                    <i class="fa-solid fa-trophy"></i> Cabaran Kuiz
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENT CAROUSELS (NETFLIX ROWS) -->
+    <main class="relative z-10 px-4 md:px-12 py-8 md:py-12 space-y-14 md:space-y-16 -mt-12 md:-mt-16">
+        
+        <!-- ROW 1: SEMUA SIRI PEMBELAJARAN -->
+        <section id="kategori-semua" class="space-y-4 scroll-mt-24">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl sm:text-2xl font-bold tracking-wide flex items-center gap-2.5">
+                    <span class="w-1.5 h-6 bg-[#E50914] inline-block rounded-full"></span>
+                    Senarai Siri EduYou: Topik 4 (7 Video Lengkap)
+                </h2>
+                <span id="searchBadge" class="hidden text-xs bg-red-950/80 text-red-300 border border-red-800/50 px-3 py-1 rounded-full">
+                    Hasil Carian
+                </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-6" id="videoGridAll">
+                <!-- Video kad akan dimasukkan oleh JS secara dinamik -->
+            </div>
+        </section>
+
+        <!-- ROW 2: SUB-KATEGORI - MENGENAL 5 DERIA -->
+        <section id="kategori-organ" class="space-y-4 scroll-mt-24">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-wide flex items-center gap-2.5">
+                <span class="w-1.5 h-6 bg-red-600 inline-block rounded-full"></span>
+                Siri Mengenal 5 Deria & Fungsinya
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 md:gap-6" id="videoGridOrgan">
+                <!-- Diisi oleh JS -->
+            </div>
+        </section>
+
+        <!-- ROW 3: SUB-KATEGORI - LAGU & PENGELASAN OBJEK -->
+        <section id="kategori-aplikasi" class="space-y-4 scroll-mt-24">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-wide flex items-center gap-2.5">
+                <span class="w-1.5 h-6 bg-emerald-500 inline-block rounded-full"></span>
+                Siri Lagu Deria & Pengelasan Ciri Objek
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-6" id="videoGridAplikasi">
+                <!-- Diisi oleh JS -->
+            </div>
+        </section>
+
+        <!-- KOTAK INTERAKTIF: STATISTIK PERATUS KEMAJUAN MURID -->
+        <section class="bg-gradient-to-r from-red-950/50 via-[#181818] to-emerald-950/50 rounded-2xl p-6 md:p-8 border border-red-900/40 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="space-y-2">
+                <h3 class="text-xl md:text-2xl font-black text-white flex items-center gap-2.5">
+                    <i class="fa-solid fa-medal text-yellow-400"></i> Papan Kemajuan EduYou Tahun 1
+                </h3>
+                <p class="text-gray-300 text-sm max-w-2xl leading-relaxed">
+                    Adakah adik-adik sudah menonton kesemua 7 siri pembelajaran Deria Manusia hari ini? Lengkapkan tontonan dan jawab kuiz ceria di setiap akhir siri!
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full lg:w-auto">
+                <div class="flex items-center gap-4 flex-1 sm:flex-initial">
+                    <div class="w-full sm:w-52 bg-gray-800 rounded-full h-4 relative overflow-hidden border border-gray-700">
+                        <div id="progressBar" class="bg-gradient-to-r from-[#E50914] to-red-500 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                    <span class="font-bold text-[#E50914] text-base sm:text-lg whitespace-nowrap" id="progressText">0 / 7 Video</span>
+                </div>
+                <button type="button" onclick="resetKemajuan()" class="px-3.5 py-2 bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white text-xs font-medium rounded-lg border border-gray-700 transition self-end sm:self-auto" title="Set semula kemajuan">
+                    <i class="fa-solid fa-rotate-right mr-1"></i> Set Semula
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-10 md:py-12 px-4 md:px-12 text-gray-500 text-sm border-t border-red-950/30 relative z-10 mt-8">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-1.5 text-center md:text-left">
+                <div class="text-xl font-extrabold text-[#E50914] tracking-wider flex items-center justify-center md:justify-start gap-2">
+                    <i class="fa-solid fa-graduation-cap"></i> EDU<span class="text-white">YOU</span>
+                </div>
+                <p class="text-xs text-gray-400">Sains Tahun 1 - Topik 4: Manusia (Deria Manusia)</p>
+            </div>
+            <div class="flex space-x-6 text-lg">
+                <a href="#kategori-semua" aria-label="YouTube EduYou" class="hover:text-[#E50914] transition p-2"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#kategori-organ" aria-label="Komuniti EduYou" class="hover:text-[#E50914] transition p-2"><i class="fa-brands fa-facebook"></i></a>
+                <button type="button" onclick="bukaModalInfo()" aria-label="Nota Sains" class="hover:text-[#E50914] transition p-2"><i class="fa-solid fa-envelope"></i></button>
+            </div>
+            <p class="text-xs text-center md:text-right text-gray-400">&copy; 2026 EduYou. Direka khas untuk pembelajaran interaktif Sains Tahun 1 Sekolah Rendah.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL UTAMA PEMAIN VIDEO (NETFLIX POPUP) -->
+    <div id="videoModal" class="fixed inset-0 bg-black/95 z-50 hidden flex items-center justify-center p-2 sm:p-4 md:p-6 transition-opacity duration-300 opacity-0 overflow-y-auto">
+        <div class="bg-[#181818] rounded-2xl w-full max-w-4xl overflow-hidden shadow-2xl border border-gray-800 relative my-auto">
+            <!-- Butang Tutup Modal -->
+            <button type="button" onclick="tutupModalVideo()" aria-label="Tutup Pemain Video" class="absolute top-3 right-3 sm:top-4 sm:right-4 text-white hover:text-[#E50914] bg-black/70 hover:bg-black p-2.5 rounded-full z-20 transition border border-gray-700">
+                <i class="fa-solid fa-xmark text-lg sm:text-xl w-5 h-5 flex items-center justify-center"></i>
+            </button>
+            
+            <!-- Bahagian Atas: Player YouTube -->
+            <div id="playerWrapper" class="relative aspect-video w-full bg-black overflow-hidden">
+                <iframe
+                    id="youtubePlayer"
+                    class="absolute inset-0 w-full h-full border-0"
+                    src=""
+                    title="EduYou Player"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Bar Bantuan Pemain Terus -->
+            <div class="bg-black/80 px-4 sm:px-6 py-2.5 border-b border-gray-800 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
+                <span class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-play text-[#E50914]"></i> Mod Pemain Terus EduYou (YouTube Embed)
+                </span>
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="muatSemulaPemain()" class="text-gray-300 hover:text-white underline transition cursor-pointer">
+                        <i class="fa-solid fa-rotate-right mr-1"></i>Muat Semula Pemain
+                    </button>
+                    <a id="barYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 font-semibold transition">
+                        Tonton di YouTube <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bahagian Bawah: Maklumat Video & Kuiz -->
+            <div class="p-5 sm:p-6 md:p-8 space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div class="space-y-1.5">
+                        <span id="modalKategori" class="text-xs font-bold text-[#E50914] uppercase tracking-wider"></span>
+                        <h3 id="modalTajuk" class="text-xl sm:text-2xl md:text-3xl font-black text-white"></h3>
+                        <p id="modalDeskripsi" class="text-gray-300 text-sm leading-relaxed"></p>
+                    </div>
+                    <!-- Status Tontonan & Pautan Luar -->
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <a id="modalYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 bg-white/10 border border-gray-600 rounded-lg text-xs sm:text-sm text-white hover:bg-[#E50914] hover:border-[#E50914] transition flex items-center gap-2 font-semibold shadow">
+                            <i class="fa-brands fa-youtube text-red-400 group-hover:text-white"></i> Buka di YouTube (Tab Baharu) <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                        <button type="button" id="btnTandaTonton" onclick="toggleTontonanSemasa()" class="px-4 py-2.5 border border-gray-600 rounded-lg text-xs sm:text-sm hover:border-[#E50914] hover:text-[#E50914] transition whitespace-nowrap flex items-center gap-2 font-semibold">
+                            <i class="fa-solid fa-check"></i> <span id="tandaTontonText">Tanda Dah Tonton</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SEKSYEN KUIZ INTERAKTIF SAINS -->
+                <div class="bg-black/50 rounded-xl p-4 sm:p-5 border border-red-900/30 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-base sm:text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-yellow-400 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-question text-red-500"></i> Kuiz Cabaran Cepat
+                        </h4>
+                        <span class="text-xs text-gray-400">Jawab untuk markah penuh!</span>
+                    </div>
+                    <div id="kuizContainer" class="space-y-3">
+                        <!-- Soalan & jawapan akan dijana secara dinamik mengikut ID video -->
+                    </div>
+                    <!-- Maklum Balas Kuiz -->
+                    <div id="kuizFeedback" class="hidden p-3.5 rounded-xl text-sm font-semibold text-center"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL INFO TENTANG TOPIK -->
+    <div id="infoModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#181818] rounded-2xl w-full max-w-lg p-6 sm:p-7 border border-red-900/40 relative shadow-2xl my-auto">
+            <button type="button" onclick="tutupModalInfo()" aria-label="Tutup Info" class="absolute top-4 right-4 text-gray-400 hover:text-[#E50914] p-2 rounded-lg transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="flex items-center gap-2.5 text-[#E50914] mb-4">
+                <i class="fa-solid fa-book-open text-2xl"></i>
+                <h3 class="text-xl sm:text-2xl font-black">Nota Ringkas: 5 Deria Manusia</h3>
+            </div>
+            <div class="space-y-3 text-gray-300 text-sm leading-relaxed">
+                <div class="p-3.5 bg-black/40 rounded-xl border border-gray-800 space-y-2">
+                    <p class="flex items-center gap-2"><i class="fa-solid fa-eye text-[#E50914] w-5"></i> <span><strong>Deria Penglihatan (Mata):</strong> Melihat warna, saiz dan bentuk.</span></p>
+                    <p class="flex items-center gap-2"><i class="fa-solid fa-ear-listen text-emerald-400 w-5"></i> <span><strong>Deria Pendengaran (Telinga):</strong> Mendengar pelbagai jenis bunyi.</span></p>
+                    <p class="flex items-center gap-2"><i class="fa-solid fa-wind text-sky-400 w-5"></i> <span><strong>Deria Bau (Hidung):</strong> Menghidu bau wangi dan busuk.</span></p>
+                    <p class="flex items-center gap-2"><i class="fa-solid fa-utensils text-amber-400 w-5"></i> <span><strong>Deria Rasa (Lidah):</strong> Merasa manis, masin, masam dan pahit.</span></p>
+                    <p class="flex items-center gap-2"><i class="fa-solid fa-hand-sparkles text-pink-400 w-5"></i> <span><strong>Deria Sentuhan (Kulit):</strong> Menyentuh permukaan kasar, licin, keras, lembut, panas dan sejuk.</span></p>
+                <div class="p-3.5 bg-red-950/40 rounded-xl border border-red-800/30 text-xs text-red-200 space-y-1.5">
+                    <p><i class="fa-solid fa-lightbulb text-yellow-400 mr-1.5"></i> <strong>Tips Peperiksaan / Pentaksiran Tahun 1:</strong> Ingat padanan <strong>Organ</strong> (anggota badan) dan <strong>Deria</strong> (fungsinya). Contohnya: <em>Kulit</em> ialah organ bagi <em>deria sentuhan</em>, bukan tangan sahaja!</p>
+                    <p><i class="fa-solid fa-layer-group text-sky-400 mr-1.5"></i> <strong>Pengelasan Ciri Objek:</strong> Murid boleh mengelaskan buah-buahan atau objek berdasarkan ciri sepunya seperti <strong>rasa</strong> (manis/masam), <strong>bentuk</strong> (bulat/bujur), <strong>bau</strong> dan <strong>permukaan</strong>.</p>
+                    <p><i class="fa-solid fa-shield-halved text-emerald-400 mr-1.5"></i> <strong>Penjagaan Deria:</strong> Hindari bunyi yang terlalu kuat bagi melindungi telinga dan gunakan cermin mata jika rabun.</p>
+                </div>
+            </div>
+            <button type="button" onclick="tutupModalInfo()" class="mt-6 w-full py-2.5 bg-[#E50914] hover:bg-red-700 text-white font-bold rounded-lg transition text-sm">
+                Faham, Teruskan Belajar
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL PROFIL CIKGU -->
+    <div id="profilModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#181818] rounded-2xl w-full max-w-md p-6 sm:p-7 border border-gray-800 text-center relative shadow-2xl my-auto">
+            <button type="button" onclick="tutupProfilCikgu()" aria-label="Tutup Profil" class="absolute top-4 right-4 text-gray-400 hover:text-[#E50914] p-2 rounded-lg transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="w-20 h-20 bg-gradient-to-br from-[#E50914] to-red-800 rounded-2xl flex items-center justify-center mx-auto text-white text-3xl font-black mb-4 shadow-lg">
+                S1
+            </div>
+            <h3 class="text-xl font-bold text-white mb-1">Cikgu Sains EduYou</h3>
+            <p class="text-[#E50914] text-sm font-semibold mb-5">Tahun 1 • Manusia (Deria Manusia)</p>
+            <div class="bg-black/50 rounded-xl p-4 text-sm text-gray-300 space-y-3 text-left border border-gray-800">
+                <div class="flex justify-between items-center">
+                    <span>Jumlah Video Dipelajari:</span>
+                    <span id="statTonton" class="font-bold text-white bg-white/10 px-2.5 py-0.5 rounded">0 / 7</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>Markah Kuiz Purata:</span>
+                    <span id="statKuiz" class="font-bold text-[#E50914] bg-red-950/60 px-2.5 py-0.5 rounded">0%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>Status Pencapaian:</span>
+                    <span id="statPangkat" class="font-bold text-emerald-400 text-xs">Pelajar Baharu</span>
+                </div>
+            </div>
+            <button type="button" onclick="tutupProfilCikgu()" class="mt-6 px-6 py-2.5 bg-[#E50914] text-white font-bold rounded-lg hover:bg-red-700 transition w-full text-sm">
+                Kembali Belajar
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL JAWAPAN UTAMA KUIZ BESAR (CABARAN KUIZ GERGASI) -->
+    <div id="kuizUtamaModal" class="fixed inset-0 bg-black/95 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-[#181818] rounded-2xl w-full max-w-2xl p-5 sm:p-6 md:p-8 border border-red-900/50 relative my-auto shadow-2xl max-h-[92vh] overflow-y-auto">
+            <button type="button" onclick="tutupModalKuizUtama()" aria-label="Tutup Kuiz Gergasi" class="absolute top-4 right-4 text-gray-400 hover:text-[#E50914] p-2 rounded-lg transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="text-xl sm:text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-yellow-500 text-center mb-2">
+                🏆 CABARAN KUIZ GERGASI
+            </h3>
+            <p class="text-center text-gray-400 text-xs sm:text-sm mb-6">Jawab kesemua 7 soalan merangkumi seluruh siri Topik 4 Sains Tahun 1 (Deria Manusia).</p>
+
+            <!-- Kotak Amaran Tersuai (Menggantikan alert()) -->
+            <div id="kuizUtamaAlert" class="hidden mb-4 p-3.5 rounded-xl bg-yellow-500/15 border border-yellow-500/40 text-yellow-300 text-sm font-semibold text-center">
+                <i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Sila jawab kesemua 7 soalan sebelum menghantar kuiz!
+            </div>
+
+            <div id="kuizUtamaContent" class="space-y-5">
+                <!-- Dijana secara dinamik di JS -->
+            </div>
+
+            <div id="kuizUtamaFooter" class="mt-6 flex flex-col sm:flex-row justify-end gap-3">
+                <button type="button" onclick="tutupModalKuizUtama()" class="px-5 py-2.5 bg-white/5 hover:bg-white/10 text-gray-300 font-semibold rounded-lg transition text-sm">
+                    Batal
+                </button>
+                <button type="button" onclick="semakKuizUtama()" class="px-6 py-2.5 bg-[#E50914] text-white font-bold rounded-lg hover:bg-red-700 transition text-sm shadow-lg shadow-red-900/30">
+                    <i class="fa-solid fa-paper-plane mr-1.5"></i> Hantar Jawapan Kuiz
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT UTAMA KAWALAN WEB APP -->
+    <script>
+        // Pangkalan data 7 siri video EduYou Sains Tahun 1 Topik 4: Manusia (Deria Manusia)
+        const videosData = [
+            {
+                id: "t1_v7_1",
+                youtubeId: "RWLymS6rTCw",
+                url: "https://youtu.be/RWLymS6rTCw?si=LYuvqadJacqSe9NN",
+                saluran: "Kumpulan 6",
+                tajuk: "Siri 1: Deria Manusia Sains Tahun 1 (Video Animasi)",
+                deskripsi: "Video animasi menarik oleh Kumpulan 6 yang memperkenalkan asas 5 deria manusia iaitu penglihatan, pendengaran, bau, rasa dan sentuhan dalam kehidupan harian.",
+                kategori: "Mengenal 5 Deria",
+                durasi: "17 minit",
+                tahun: "2026",
+                soalan: {
+                    tanya: "Berapakah bilangan deria asas manusia yang dipelajari dalam Sains Tahun 1?",
+                    pilihan: [
+                        "3 deria",
+                        "5 deria",
+                        "7 deria"
+                    ],
+                    jawapan: 1
+                }
+            },
+            {
+                id: "t1_v7_2",
+                youtubeId: "axvACu_VOEQ",
+                url: "https://youtu.be/axvACu_VOEQ?si=oqPDImDMce377bjp",
+                saluran: "Cikgu Zoul",
+                tajuk: "Siri 2: Sains Tahun 1: Deria Manusia",
+                deskripsi: "Penerangan ringkas dan padat oleh Cikgu Zoul tentang padanan setiap organ deria manusia (mata, telinga, hidung, lidah dan kulit) bersama fungsi utamanya.",
+                kategori: "Mengenal 5 Deria",
+                durasi: "3 minit",
+                tahun: "2026",
+                soalan: {
+                    tanya: "Organ deria manakah yang digunakan untuk melihat warna, saiz dan bentuk objek?",
+                    pilihan: [
+                        "Mata",
+                        "Telinga",
+                        "Hidung"
+                    ],
+                    jawapan: 0
+                }
+            },
+            {
+                id: "t1_v7_3",
+                youtubeId: "WoYcM1VshIU",
+                url: "https://youtu.be/WoYcM1VshIU?si=7VhOr6uuy_QvOzE8",
+                saluran: "Cikgu Zuly",
+                tajuk: "Siri 3: Sains Tahun 1: Deria Manusia",
+                deskripsi: "Bersama Cikgu Zuly mengenali pelbagai contoh rangsangan sekeliling seperti menghidu bau roti, mendengar bunyi loceng serta merasa manis dan masam.",
+                kategori: "Mengenal 5 Deria",
+                durasi: "4 minit",
+                tahun: "2026",
+                soalan: {
+                    tanya: "Apakah deria yang digunakan apabila kita menghidu bau roti dan bunga yang wangi?",
+                    pilihan: [
+                        "Deria rasa",
+                        "Deria bau",
+                        "Deria sentuhan"
+                    ],
+                    jawapan: 1
+                }
+            },
+            {
+                id: "t1_v7_4",
+                youtubeId: "__rBQp2u4A4",
+                url: "https://youtu.be/__rBQp2u4A4?si=Aj_mP2jDMbjdZJk5",
+                saluran: "Cikgu Hayati",
+                tajuk: "Siri 4: Lagu Bahagian Tubuh Dan Deria Sains Tahun 1",
+                deskripsi: "Jom menyanyi bersama Cikgu Hayati! Lagu ceria untuk mengingati organ tubuh, fungsi setiap deria serta cara menjaga deria termasuk menghindari bunyi yang terlalu kuat.",
+                kategori: "Lagu & Pengelasan Objek",
+                durasi: "2 minit",
+                tahun: "2026",
+                soalan: {
+                    tanya: "Menurut lagu bahagian tubuh dan deria, apakah jenis bunyi yang perlu kita hindar?",
+                    pilihan: [
+                        "Bunyi yang perlahan",
+                        "Bunyi yang kuat",
+                        "Bunyi jam loceng"
+                    ],
+                    jawapan: 1
+                }
+            },
+            {
+                id: "t1_v7_5",
+                youtubeId: "RNT_jMnIbsg",
+                url: "https://youtu.be/RNT_jMnIbsg?si=L4z5v_ot9F_MMQl6",
+                saluran: "Mawar Ungu",
+                tajuk: "Siri 5: Deria Manusia - Sains Tahun 1",
+                deskripsi: "Pelajari cara memerhati dan mengelaskan objek serta buah-buahan seperti tembikai dan rambutan menggunakan deria rasa, bau, penglihatan dan sentuhan.",
+                kategori: "Lagu & Pengelasan Objek",
+                durasi: "5 minit",
+                tahun: "2026",
+                soalan: {
+                    tanya: "Bagaimanakah cara mengelaskan buah tembikai dan rambutan menggunakan deria rasa?",
+                    pilihan: [
+                        "Buah yang rasanya manis",
+                        "Buah yang rasanya masam",
+                        "Buah yang berbentuk bujur"
+                    ],
+                    jawapan: 0
+                }
+            },
+            {
+                id: "t1_v7_6",
+                youtubeId: "HCou4iyFrWU",
+                url: "https://youtu.be/HCou4iyFrWU?si=SVpR1N40rXskETfr",
+                saluran: "IH Digital Diary",
+                tajuk: "Siri 6: Lagu Bahagian Tubuh Dan Deria",
+                deskripsi: "Nyanyian santai oleh IH Digital Diary yang mengukuhkan ingatan murid Tahun 1 mengenai fungsi mata, telinga, hidung, lidah dan kulit menyentuh permukaan kasar serta licin.",
+                kategori: "Lagu & Pengelasan Objek",
+                durasi: "2 minit",
+                tahun: "2026",
+                soalan: {
+                    tanya: "Organ tubuh manakah yang digunakan untuk menyentuh permukaan kasar, keras, halus dan licin?",
+                    pilihan: [
+                        "Lidah",
+                        "Kulit / Tangan",
+                        "Telinga"
+                    ],
+                    jawapan: 1
+                }
+            },
+            {
+                id: "t1_v7_7",
+                youtubeId: "bpcY093oPaU",
+                url: "https://youtu.be/bpcY093oPaU?si=esK25b7NUWVniVHe",
+                saluran: "Cikgu Fuzi",
+                tajuk: "Siri 7: Manusia (Deria Manusia & Pengelasan Berdasarkan Ciri)",
+                deskripsi: "Bimbingan lengkap Cikgu Fuzi tentang kemahiran mengelaskan pelbagai jenis buah-buahan berdasarkan ciri sepunya seperti rasa masam atau manis serta bentuk bulat atau bujur.",
+                kategori: "Lagu & Pengelasan Objek",
+                durasi: "7 minit",
+                tahun: "2026",
+                soalan: {
+                    tanya: "Antara buah berikut, manakah yang mempunyai rasa masam dan berbentuk bulat?",
+                    pilihan: [
+                        "Buah ciku",
+                        "Buah oren",
+                        "Buah tembikai"
+                    ],
+                    jawapan: 1
+                }
+            }
+        ];
+
+        // Memori Penyimpanan Status Murid Tahun 1 (7 Video)
+        let statusTontonan = {};
+        let markahKuiz = {};
+        try {
+            statusTontonan = JSON.parse(localStorage.getItem('eduYou_t1_v7_tontonan')) || {};
+            markahKuiz = JSON.parse(localStorage.getItem('eduYou_t1_v7_markah')) || {};
+        } catch (e) {
+            statusTontonan = {};
+            markahKuiz = {};
+        }
+
+        let idVideoAktif = null;
+
+        // Berfungsi apabila laman dimuatkan
+        window.onload = function() {
+            kemaskiniUI();
+            binaSenaraiVideo();
+
+            // Kesan skrol navbar
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-black', 'shadow-lg');
+                    navbar.classList.remove('bg-gradient-to-b', 'from-black/95', 'via-black/70', 'to-transparent');
+                } else {
+                    navbar.classList.remove('bg-black', 'shadow-lg');
+                    navbar.classList.add('bg-gradient-to-b', 'from-black/95', 'via-black/70', 'to-transparent');
+                }
+            });
+
+            // Tutup modal apabila tekan kekunci Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    tutupModalVideo();
+                    tutupModalInfo();
+                    tutupProfilCikgu();
+                    tutupModalKuizUtama();
+                }
+            });
+        };
+
+        // Membina grid video secara dinamik untuk ketiga-tiga baris
+        function binaSenaraiVideo() {
+            const containerAll = document.getElementById('videoGridAll');
+            const containerOrgan = document.getElementById('videoGridOrgan');
+            const containerAplikasi = document.getElementById('videoGridAplikasi');
+
+            containerAll.innerHTML = '';
+            containerOrgan.innerHTML = '';
+            containerAplikasi.innerHTML = '';
+
+            videosData.forEach(video => {
+                containerAll.appendChild(buatKadVideo(video));
+
+                if (video.kategori === "Mengenal 5 Deria") {
+                    containerOrgan.appendChild(buatKadVideo(video));
+                } else {
+                    containerAplikasi.appendChild(buatKadVideo(video));
+                }
+            });
+        }
+
+        // Templat Rekaan Kad Video ala Netflix (Boleh diklik untuk modal & ada butang Tab Baharu)
+        function buatKadVideo(video) {
+            const div = document.createElement('div');
+            div.className = "group relative bg-[#181818] rounded-xl overflow-hidden cursor-pointer shadow-lg transform hover:scale-[1.03] transition-all duration-300 border border-gray-800/80 hover:border-[#E50914] flex flex-col justify-between";
+            div.onclick = () => bukaModalVideo(video.id);
+
+            const sudahDitonton = statusTontonan[video.id] ? 'inline-flex' : 'hidden';
+            const lulusKuiz = markahKuiz[video.id] === 100 ? 'inline-flex' : 'hidden';
+
+            div.innerHTML = `
+                <div>
+                    <!-- Gambar Thumbnail YouTube -->
+                    <div class="relative aspect-video w-full bg-neutral-900 overflow-hidden">
+                        <img src="https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg"
+                             onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${video.youtubeId}/mqdefault.jpg';"
+                             alt="${video.tajuk}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <!-- Lencana Saluran di Kiri Atas -->
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 bg-black/75 backdrop-blur-sm text-gray-200 text-[10px] font-semibold rounded-md border border-white/10">
+                            <i class="fa-solid fa-user-graduate text-[#E50914] mr-1"></i>${video.saluran}
+                        </span>
+                        <!-- Penunjuk Status di Kanan Atas -->
+                        <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+                            <span class="px-2 py-0.5 bg-emerald-600 text-white text-[10px] font-bold rounded-md items-center gap-1 shadow ${lulusKuiz}">
+                                <i class="fa-solid fa-star"></i> Kuiz 100%
+                            </span>
+                            <span class="px-2 py-0.5 bg-[#E50914] text-white text-[10px] font-bold rounded-md items-center gap-1 shadow ${sudahDitonton}">
+                                <i class="fa-solid fa-check"></i> Ditonton
+                            </span>
+                        </div>
+                        <!-- Butang Main Overlay -->
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
+                            <div class="w-12 h-12 rounded-full bg-[#E50914] text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play text-lg ml-0.5"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Penerangan Ringkas -->
+                    <div class="p-4 space-y-2">
+                        <div class="flex items-center justify-between text-xs text-gray-400 font-semibold">
+                            <span class="text-[#E50914] uppercase">${video.kategori}</span>
+                            <span><i class="fa-regular fa-clock mr-1"></i>${video.durasi}</span>
+                        </div>
+                        <h3 class="font-bold text-sm text-white group-hover:text-red-400 transition line-clamp-1">${video.tajuk}</h3>
+                        <p class="text-xs text-gray-400 line-clamp-2 leading-relaxed">${video.deskripsi}</p>
+                    </div>
+                </div>
+                <!-- Bar Tindakan Bawah Kad: Tonton Terus & Tab Baharu -->
+                <div class="px-4 pb-4 pt-1 flex items-center justify-between gap-2 border-t border-gray-800/60 mt-1">
+                    <span class="text-[11px] font-semibold text-gray-300 group-hover:text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-play text-[#E50914]"></i> Tonton Di Sini
+                    </span>
+                    <a href="${video.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-1 bg-white/5 hover:bg-[#E50914] text-gray-300 hover:text-white text-[11px] font-semibold rounded-md border border-gray-700 hover:border-[#E50914] transition flex items-center gap-1" title="Buka video di tab baharu YouTube">
+                        Tab Baharu <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                    </a>
+                </div>
+            `;
+            return div;
+        }
+
+        // Buka pemain video Netflix (Terus di dalam modal)
+        function bukaModalVideo(videoId) {
+            const video = videosData.find(v => v.id === videoId);
+            if (!video) return;
+
+            idVideoAktif = videoId;
+            const modal = document.getElementById('videoModal');
+            
+            // Set maklumat video
+            document.getElementById('modalTajuk').innerText = video.tajuk;
+            document.getElementById('modalKategori').innerText = `${video.kategori} • ${video.saluran} • ${video.durasi}`;
+            document.getElementById('modalDeskripsi').innerText = video.deskripsi;
+            document.getElementById('modalYoutubeLink').href = video.url;
+            document.getElementById('barYoutubeLink').href = video.url;
+            
+            // Bina semula iframe supaya autoplay sentiasa berfungsi lancar tanpa masalah cache/origin
+            pasangIframeYoutube(video.youtubeId);
+
+            // Set Butang Tontonan
+            kemaskiniButangTontonan(videoId);
+
+            // Bina Soalan Kuiz Khas bagi video ini
+            binaKuizSatuVideo(video);
+
+            // Papar Modal
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+            }, 10);
+        }
+
+        // Pasang dan mainkan video YouTube secara terus di dalam pemain
+        function pasangIframeYoutube(youtubeId) {
+            const wrapper = document.getElementById('playerWrapper');
+            const params = new URLSearchParams({
+                autoplay: '1',
+                mute: '0',
+                rel: '0',
+                modestbranding: '1',
+                playsinline: '1',
+                enablejsapi: '1'
+            });
+
+            wrapper.innerHTML = `
+                <iframe
+                    id="youtubePlayer"
+                    class="absolute inset-0 w-full h-full border-0"
+                    src="https://www.youtube.com/embed/${youtubeId}?${params.toString()}"
+                    title="EduYou Player"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            `;
+        }
+
+        // Muat semula pemain sekiranya video lambat dimuatkan
+        function muatSemulaPemain() {
+            if (!idVideoAktif) return;
+            const video = videosData.find(v => v.id === idVideoAktif);
+            if (video) {
+                pasangIframeYoutube(video.youtubeId);
+            }
+        }
+
+        // Tutup Modal Video
+        function tutupModalVideo() {
+            const modal = document.getElementById('videoModal');
+            if (modal.classList.contains('hidden')) return;
+            modal.classList.remove('opacity-100');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                const wrapper = document.getElementById('playerWrapper');
+                if (wrapper) {
+                    wrapper.innerHTML = `<iframe id="youtubePlayer" class="absolute inset-0 w-full h-full border-0" src="" title="EduYou Player" allowfullscreen></iframe>`;
+                }
+            }, 250);
+        }
+
+        // Kawalan Butang Tanda Sudah Tonton
+        function kemaskiniButangTontonan(videoId) {
+            const btn = document.getElementById('btnTandaTonton');
+            const teks = document.getElementById('tandaTontonText');
+            if (statusTontonan[videoId]) {
+                btn.className = "px-4 py-2.5 bg-[#E50914] text-white rounded-lg text-xs sm:text-sm hover:bg-red-700 transition whitespace-nowrap flex items-center gap-2 font-semibold shadow";
+                teks.innerText = "Sudah Ditonton";
+            } else {
+                btn.className = "px-4 py-2.5 border border-gray-600 rounded-lg text-xs sm:text-sm text-gray-200 hover:border-[#E50914] hover:text-[#E50914] transition whitespace-nowrap flex items-center gap-2 font-semibold";
+                teks.innerText = "Tanda Dah Tonton";
+            }
+        }
+
+        // Klik untuk tanda/tutup tanda tontonan
+        function toggleTontonanSemasa() {
+            if (!idVideoAktif) return;
+            statusTontonan[idVideoAktif] = !statusTontonan[idVideoAktif];
+            simpanKeStorage();
+            kemaskiniButangTontonan(idVideoAktif);
+            kemaskiniUI();
+            binaSenaraiVideo();
+        }
+
+        // Bina bahagian kuiz bagi satu video sahaja di dalam modal
+        function binaKuizSatuVideo(video) {
+            const container = document.getElementById('kuizContainer');
+            const feedback = document.getElementById('kuizFeedback');
+            feedback.classList.add('hidden');
+            container.innerHTML = '';
+
+            const q = video.soalan;
+            let pilihanHtml = '';
+            q.pilihan.forEach((p, idx) => {
+                pilihanHtml += `
+                    <label class="flex items-center gap-3 p-3.5 bg-neutral-900 rounded-xl cursor-pointer hover:bg-neutral-800 transition border border-gray-800 hover:border-red-600/50">
+                        <input type="radio" name="kuizKecil" value="${idx}" class="accent-[#E50914] w-4 h-4 shrink-0">
+                        <span class="text-sm text-gray-200">${p}</span>
+                    </label>
+                `;
+            });
+
+            container.innerHTML = `
+                <p class="text-sm sm:text-base font-semibold text-white mb-2">${q.tanya}</p>
+                <div class="space-y-2.5">
+                    ${pilihanHtml}
+                </div>
+                <button type="button" onclick="semakJawapanVideo('${video.id}')" class="mt-4 px-5 py-2.5 bg-[#E50914] text-white font-bold rounded-lg text-xs sm:text-sm hover:bg-red-700 transition shadow">
+                    Hantar Jawapan
+                </button>
+            `;
+        }
+
+        // Semak Jawapan bagi Kuiz Video Individu
+        function semakJawapanVideo(videoId) {
+            const video = videosData.find(v => v.id === videoId);
+            const rbl = document.getElementsByName('kuizKecil');
+            let terpilih = -1;
+            for (let i = 0; i < rbl.length; i++) {
+                if (rbl[i].checked) {
+                    terpilih = parseInt(rbl[i].value);
+                    break;
+                }
+            }
+
+            const feedback = document.getElementById('kuizFeedback');
+            if (terpilih === -1) {
+                feedback.className = "p-3.5 rounded-xl text-sm font-semibold text-center bg-yellow-500/15 border border-yellow-500/40 text-yellow-300";
+                feedback.innerText = "Sila pilih satu jawapan dahulu!";
+                feedback.classList.remove('hidden');
+                return;
+            }
+
+            if (terpilih === video.soalan.jawapan) {
+                feedback.className = "p-3.5 rounded-xl text-sm font-semibold text-center bg-emerald-500/15 border border-emerald-500/40 text-emerald-300";
+                feedback.innerText = "✅ Hebat! Jawapan anda betul!";
+                if (!statusTontonan[videoId]) {
+                    statusTontonan[videoId] = true;
+                    kemaskiniButangTontonan(videoId);
+                }
+                markahKuiz[videoId] = 100;
+            } else {
+                feedback.className = "p-3.5 rounded-xl text-sm font-semibold text-center bg-red-500/15 border border-red-500/40 text-red-300";
+                feedback.innerText = "❌ Kurang tepat. Sila tonton semula video di atas dan cuba lagi!";
+                markahKuiz[videoId] = 0;
+            }
+
+            simpanKeStorage();
+            binaSenaraiVideo();
+            feedback.classList.remove('hidden');
+            kemaskiniUI();
+        }
+
+        // Simpan data ke localStorage Tahun 1 (7 Video) dengan selamat
+        function simpanKeStorage() {
+            try {
+                localStorage.setItem('eduYou_t1_v7_tontonan', JSON.stringify(statusTontonan));
+                localStorage.setItem('eduYou_t1_v7_markah', JSON.stringify(markahKuiz));
+            } catch (e) {
+                // Abaikan jika pelayar menyekat storan
+            }
+        }
+
+        // Set semula kemajuan murid
+        function resetKemajuan() {
+            statusTontonan = {};
+            markahKuiz = {};
+            simpanKeStorage();
+            kemaskiniUI();
+            binaSenaraiVideo();
+        }
+
+        // Kemas kini peratusan tontonan dan UI am
+        function kemaskiniUI() {
+            const totalVideos = videosData.length;
+            const jumlahTonton = videosData.filter(v => statusTontonan[v.id] === true).length;
+            const progressPercent = totalVideos > 0 ? Math.round((jumlahTonton / totalVideos) * 100) : 0;
+            
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+            document.getElementById('progressText').innerText = `${jumlahTonton} / ${totalVideos} Video`;
+
+            // Profil stats
+            document.getElementById('statTonton').innerText = `${jumlahTonton} / ${totalVideos}`;
+            
+            // Pengiraan markah kuiz purata
+            let countKuiz = 0;
+            let sumKuiz = 0;
+            videosData.forEach(v => {
+                if (markahKuiz[v.id] !== undefined) {
+                    sumKuiz += markahKuiz[v.id];
+                    countKuiz++;
+                }
+            });
+            const purata = countKuiz > 0 ? Math.round(sumKuiz / countKuiz) : 0;
+            document.getElementById('statKuiz').innerText = `${purata}%`;
+
+            // Pangkat pencapaian
+            const pangkatEl = document.getElementById('statPangkat');
+            if (jumlahTonton === totalVideos && purata === 100) {
+                pangkatEl.innerText = "Pakar 5 Deria 🌟";
+            } else if (jumlahTonton >= 4) {
+                pangkatEl.innerText = "Penjelajah Cilik 🌿";
+            } else {
+                pangkatEl.innerText = "Pelajar Baharu 🌱";
+            }
+        }
+
+        // Mainkan video pertama pilihan utama dalam hero section
+        function mainkanVideoPilihan() {
+            bukaModalVideo("t1_v7_1");
+        }
+
+        // Pembantu carian video langsung
+        function cariVideo() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const containerAll = document.getElementById('videoGridAll');
+            const badge = document.getElementById('searchBadge');
+            containerAll.innerHTML = '';
+
+            if (query.length > 0) {
+                badge.classList.remove('hidden');
+                badge.innerText = `Carian: "${query}"`;
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            const videoTapis = videosData.filter(v => 
+                v.tajuk.toLowerCase().includes(query) || 
+                v.deskripsi.toLowerCase().includes(query) ||
+                v.kategori.toLowerCase().includes(query) ||
+                v.saluran.toLowerCase().includes(query)
+            );
+
+            if (videoTapis.length === 0) {
+                containerAll.innerHTML = `
+                    <div class="col-span-full py-12 text-center text-gray-400 bg-[#181818] rounded-xl border border-gray-800">
+                        <i class="fa-solid fa-circle-question text-4xl text-[#E50914] mb-3"></i>
+                        <p class="text-lg font-bold text-white">Tiada Siri Video Ditemui</p>
+                        <p class="text-sm mt-1">Cuba perkataan lain seperti "mata", "lagu", "bau", "cikgu zoul", atau "pengelasan".</p>
+                    </div>
+                `;
+                return;
+            }
+
+            videoTapis.forEach(video => {
+                containerAll.appendChild(buatKadVideo(video));
+            });
+        }
+
+        // Kawalan Modal Info & Profil
+        function bukaModalInfo() { document.getElementById('infoModal').classList.remove('hidden'); }
+        function tutupModalInfo() { document.getElementById('infoModal').classList.add('hidden'); }
+
+        function bukaProfilCikgu() {
+            kemaskiniUI();
+            document.getElementById('profilModal').classList.remove('hidden');
+        }
+        function tutupProfilCikgu() { document.getElementById('profilModal').classList.add('hidden'); }
+
+        // Buka Mod Cabaran Kuiz Besar (Gabungan semua 5 soalan)
+        function bukaModalKuizUtama() {
+            const modal = document.getElementById('kuizUtamaModal');
+            const content = document.getElementById('kuizUtamaContent');
+            const footer = document.getElementById('kuizUtamaFooter');
+            const alertBox = document.getElementById('kuizUtamaAlert');
+
+            alertBox.classList.add('hidden');
+            footer.classList.remove('hidden');
+            content.innerHTML = '';
+
+            videosData.forEach((v, index) => {
+                let pilihanHtml = '';
+                v.soalan.pilihan.forEach((p, pIdx) => {
+                    pilihanHtml += `
+                        <label class="flex items-center gap-3 p-3.5 bg-neutral-900 rounded-xl cursor-pointer hover:bg-neutral-800 transition border border-gray-800 hover:border-red-600/40">
+                            <input type="radio" name="kuizUtama_${v.id}" value="${pIdx}" class="accent-[#E50914] w-4 h-4 shrink-0">
+                            <span class="text-sm text-gray-200">${p}</span>
+                        </label>
+                    `;
+                });
+
+                content.innerHTML += `
+                    <div class="bg-black/40 p-4 sm:p-5 rounded-xl border border-gray-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-[#E50914] uppercase tracking-wider">Soalan ${index + 1} • Siri ${index + 1}</span>
+                            <span class="text-[11px] text-gray-500">${v.kategori}</span>
+                        </div>
+                        <h4 class="text-sm sm:text-base font-bold text-white">${v.soalan.tanya}</h4>
+                        <div class="grid grid-cols-1 gap-2">
+                            ${pilihanHtml}
+                        </div>
+                    </div>
+                `;
+            });
+
+            modal.classList.remove('hidden');
+        }
+
+        // Tutup Modal Kuiz Utama
+        function tutupModalKuizUtama() {
+            document.getElementById('kuizUtamaModal').classList.add('hidden');
+        }
+
+        // Semak Kesemua 5 Jawapan Cabaran Kuiz Gergasi
+        function semakKuizUtama() {
+            let betul = 0;
+            let dijawab = 0;
+            const alertBox = document.getElementById('kuizUtamaAlert');
+
+            videosData.forEach(v => {
+                const rbl = document.getElementsByName(`kuizUtama_${v.id}`);
+                let terpilih = -1;
+                for (let i = 0; i < rbl.length; i++) {
+                    if (rbl[i].checked) {
+                        terpilih = parseInt(rbl[i].value);
+                        dijawab++;
+                        break;
+                    }
+                }
+
+                if (terpilih === v.soalan.jawapan) {
+                    betul++;
+                    markahKuiz[v.id] = 100;
+                } else if (terpilih !== -1) {
+                    markahKuiz[v.id] = 0;
+                }
+            });
+
+            if (dijawab < videosData.length) {
+                alertBox.classList.remove('hidden');
+                alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            alertBox.classList.add('hidden');
+            simpanKeStorage();
+            kemaskiniUI();
+            binaSenaraiVideo();
+
+            const peratus = Math.round((betul / videosData.length) * 100);
+            
+            let mesejPujian = "";
+            if (peratus === 100) {
+                mesejPujian = "Luar biasa, Cikgu sangat bangga dengan anda! 🌟 Markah penuh 100%!";
+            } else if (peratus >= 60) {
+                mesejPujian = "Bagus! Anda memahami sebahagian besar siri. Cuba lagi untuk mendapat markah penuh! 👍";
+            } else {
+                mesejPujian = "Jangan putus asa, tonton semula siri pembelajaran untuk lebih faham. Usaha tangga kejayaan! 💪";
+            }
+
+            // Papar keputusan terus dalam modal tanpa alert() pelayar
+            document.getElementById('kuizUtamaFooter').classList.add('hidden');
+            const kuizUtamaContent = document.getElementById('kuizUtamaContent');
+            kuizUtamaContent.innerHTML = `
+                <div class="text-center space-y-5 py-6 bg-black/30 rounded-2xl border border-gray-800 px-4">
+                    <div class="text-6xl text-yellow-400 animate-bounce"><i class="fa-solid fa-trophy"></i></div>
+                    <h4 class="text-2xl sm:text-3xl font-black text-white">Keputusan Cabaran</h4>
+                    <div class="text-5xl sm:text-6xl font-black text-[#E50914]">${peratus}%</div>
+                    <p class="text-gray-200 text-base sm:text-lg font-medium max-w-md mx-auto leading-relaxed">${mesejPujian}</p>
+                    <p class="text-gray-400 text-sm">Jawapan Betul: <strong class="text-white">${betul} / ${videosData.length}</strong> Soalan</p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button type="button" onclick="bukaModalKuizUtama()" class="px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold rounded-lg transition text-sm">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Cuba Semula
+                        </button>
+                        <button type="button" onclick="tutupModalKuizUtama()" class="px-6 py-2.5 bg-emerald-600 text-white font-bold rounded-lg hover:bg-emerald-700 transition text-sm">
+                            Selesai & Tutup
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
